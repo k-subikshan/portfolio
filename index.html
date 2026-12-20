@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subikshan — Java Backend Engineer</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       1. Color Palette & Variables
+       ========================================= */
+    :root {
+      --teal: #1F7A7A;
+      --teal-dark: #155959;
+      --teal-tint: #E5F0F0;
+      --teal-bg: #EEF6F6;
+      --navy: #264653;
+      --navy-dark: #1A323C;
+      --navy-tint: #EBF1F4;
+      --white: #FFFFFF;
+      --ink: #1A1D1E;
+      --muted: #5A6568;
+      --border: #D4E3E3;
+      --shadow: 0 12px 32px rgba(26, 29, 30, 0.07);
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* =========================================
+       2. Reset & Base
+       ========================================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background-color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .teal-text {
+      color: var(--teal);
+    }
+
+    /* =========================================
+       3. Buttons
+       ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 13px 26px;
+      border-radius: 5px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-sm {
+      padding: 10px 20px;
+      font-size: 0.76rem;
+    }
+
+    .btn-solid {
+      background-color: var(--teal);
+      color: var(--white);
+      border: 1.5px solid var(--teal);
+    }
+
+    .btn-solid:hover {
+      background-color: var(--teal-dark);
+      border-color: var(--teal-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--teal);
+      border: 1.5px solid var(--teal);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--teal);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-navy {
+      background-color: var(--navy);
+      color: var(--white);
+      border: 1.5px solid var(--navy);
+    }
+
+    .btn-navy:hover {
+      background-color: var(--navy-dark);
+      border-color: var(--navy-dark);
+      transform: translateY(-2px);
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    /* =========================================
+       4. Navigation Bar
+       ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--white);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-container {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+
+    .logo .dot {
+      color: var(--teal);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-item {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 24px;
+      height: 2px;
+      background-color: var(--ink);
+    }
+
+    /* =========================================
+       5. Hero Section
+       ========================================= */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--teal-bg) 0%, var(--teal-tint) 100%);
+      padding-top: 60px;
+      overflow: hidden;
+    }
+
+    .bg-circle-left {
+      position: absolute;
+      top: 50px;
+      left: 8%;
+      width: 34px;
+      height: 34px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .bg-dot-bottom {
+      position: absolute;
+      bottom: 35px;
+      left: 33%;
+      width: 22px;
+      height: 22px;
+      background-color: rgba(31, 122, 122, 0.14);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: end;
+      gap: 40px;
+      min-height: 490px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content {
+      padding-bottom: 85px;
+      align-self: center;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: 3.3rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-bio {
+      font-size: 0.99rem;
+      color: var(--muted);
+      max-width: 530px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 100%;
+      min-height: 440px;
+    }
+
+    .portrait-ring {
+      position: absolute;
+      bottom: 30px;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      border: 28px solid rgba(255, 255, 255, 0.72);
+      z-index: 1;
+    }
+
+    .hero-portrait {
+      position: relative;
+      z-index: 2;
+      max-width: 100%;
+      max-height: 460px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .photo-fallback {
+      display: none;
+      position: relative;
+      z-index: 2;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-color: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 24px;
+      margin-bottom: 65px;
+      max-width: 320px;
+      box-shadow: var(--shadow);
+    }
+
+    .fallback-circle {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background-color: var(--teal);
+      color: var(--white);
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .photo-fallback p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* =========================================
+       6. Section Layout
+       ========================================= */
+    .section {
+      padding: 84px 0;
+    }
+
+    .bg-white {
+      background-color: var(--white);
+    }
+
+    .bg-tint {
+      background-color: var(--teal-bg);
+    }
+
+    .section-header {
+      margin-bottom: 44px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--teal);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-subtitle {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 720px;
+    }
+
+    /* =========================================
+       7. About & Education
+       ========================================= */
+    .about-single {
+      background-color: var(--teal-bg);
+      padding: 30px 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      margin-bottom: 24px;
+    }
+
+    .about-single p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .edu-banner {
+      background-color: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 24px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .edu-banner h4 {
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+
+    .edu-banner p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .badge {
+      background-color: var(--teal-tint);
+      color: var(--teal);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-radius: 4px;
+    }
+
+    /* =========================================
+       8. Core Focus (3 Columns)
+       ========================================= */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--white);
+      padding: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* =========================================
+       9. Technical Skills — Executive Grid
+       ========================================= */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .skill-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px rgba(31, 122, 122, 0.12);
+    }
+
+    .skill-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--teal-tint);
+    }
+
+    .skill-index {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--white);
+      background-color: var(--teal);
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .skill-card-header h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .skill-card-header span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-pills span {
+      background-color: var(--teal-bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .skill-card:hover .skill-pills span {
+      background-color: var(--white);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    /* =========================================
+       10. Featured Projects — Side-by-Side Row View
+       ========================================= */
+    .projects-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .project-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 42px rgba(26, 29, 30, 0.11);
+    }
+
+    .project-card.theme-teal {
+      border-top: 6px solid var(--teal);
+    }
+
+    .project-card.theme-navy {
+      border-top: 6px solid var(--navy);
+    }
+
+    .project-body {
+      padding: 34px 34px 26px;
+    }
+
+    .project-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .p-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 11px;
+      border-radius: 4px;
+    }
+
+    .p-badge-teal {
+      background-color: var(--teal-tint);
+      color: var(--teal);
+    }
+
+    .p-badge-freelance {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .p-badge-prod {
+      background-color: var(--navy-tint);
+      color: var(--navy);
+      border: 1px solid rgba(38, 70, 83, 0.2);
+    }
+
+    .project-stack {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .project-body h3 {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .project-desc {
+      font-size: 0.96rem;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .project-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    .theme-teal .project-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .theme-navy .project-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* Highlighted Action Footer Bar */
+    .project-action-bar {
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+    }
+
+    .action-teal {
+      background: linear-gradient(90deg, #E1F0F0 0%, #EDF6F6 100%);
+    }
+
+    .action-navy {
+      background: linear-gradient(90deg, #E3ECF0 0%, #EEF4F7 100%);
+    }
+
+    .action-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .action-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .action-url {
+      font-family: monospace;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .btn-cta-teal {
+      background-color: var(--teal);
+      color: var(--white);
+      padding: 12px 22px;
+      border-radius: 5px;
+      box-shadow: 0 6px 18px rgba(31, 122, 122, 0.32);
+    }
+
+    .btn-cta-teal:hover {
+      background-color: var(--teal-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(31, 122, 122, 0.42);
+    }
+
+    .btn-cta-navy {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 12px 22px;
+      border-radius: 5px;
+      box-shadow: 0 6px 18px rgba(38, 70, 83, 0.32);
+    }
+
+    .btn-cta-navy:hover {
+      background-color: var(--navy-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(38, 70, 83, 0.42);
+    }
+
+    /* =========================================
+       11. Contact & Footer
+       ========================================= */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .contact-item a {
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .copy-btn {
+      background-color: var(--white);
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--teal);
+      color: var(--white);
+    }
+
+    .contact-form {
+      background-color: var(--teal-bg);
+      padding: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background-color: var(--white);
+      font-family: var(--sans);
+      font-size: 0.94rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    .form-feedback {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    .footer {
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    /* =========================================
+       12. Responsive Breakpoints
+       ========================================= */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .contact-wrapper,
+      .projects-row {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content {
+        padding-bottom: 20px;
+      }
+
+      .hero-visual {
+        min-height: 360px;
+      }
+
+      .hero-title {
+        font-size: 2.6rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        flex-direction: column;
+        padding: 20px 24px;
+        gap: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-ring {
+        width: 280px;
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">SUBIKSHAN<span class="dot">.</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-item active">Home</a>
+        <a href="#about" class="nav-item">About Me</a>
+        <a href="#interests" class="nav-item">Focus Areas</a>
+        <a href="#skills" class="nav-item">Skills</a>
+        <a href="#projects" class="nav-item">Projects</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-solid btn-sm">LET’S TALK</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="bg-circle-left"></div>
+    <div class="bg-dot-bottom"></div>
+
+    <div class="container hero-grid">
+      <!-- Left Content -->
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Hello, I’m <span class="teal-text">Subikshan</span>
+        </h1>
+        <h2 class="hero-subtitle teal-text">Java Backend Engineer</h2>
+        <p class="hero-bio">
+          I architect, secure, and deploy production-ready backend systems. Specializing in Java, Spring Boot, and Linux VPS infrastructure, I build resilient REST APIs, optimize relational databases, and manage live server deployments built for reliability and scale.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-outline">VIEW PROJECTS</a>
+          <a href="#contact" class="btn btn-solid">CONTACT ME</a>
+        </div>
+      </div>
+
+      <!-- Right Visual: Waist-Up Profile Photo Anchored to Bottom -->
+      <div class="hero-visual">
+        <div class="portrait-ring"></div>
+      
+        <div class="photo-fallback" id="photoFallback">
+          <div class="fallback-circle">S</div>
+          <p>Place your transparent background <strong>profile.png</strong> in this folder to display your portrait here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">ABOUT ME</span>
+        <h2 class="section-title">Engineering Beyond the User Interface</h2>
+      </div>
+
+      <div class="about-single">
+        <p>
+          I'm Subikshan, a backend engineer focused on application security, server infrastructure, and clean system design. I enjoy building practical software solutions and understanding how applications operate under the hood—from architecting Spring Boot APIs and managing MySQL databases to configuring Nginx, Gunicorn, and Docker on Linux VPS servers.
+        </p>
+      </div>
+
+      <div class="edu-banner">
+        <div>
+          <h4>Integrated M.Tech in Computer Science and Engineering</h4>
+          <p>Vellore Institute of Technology (VIT Vellore)</p>
+        </div>
+        <span class="badge">Expected Graduation: 2029</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Focus Areas -->
+  <section id="interests" class="section bg-tint">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">CORE FOCUS</span>
+        <h2 class="section-title">Areas of Specialization</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Java Backend Engineering</h3>
+          <p>Building scalable server-side systems using Java, Spring Boot, Spring Data JPA, and multithreading.</p>
+        </div>
+        <div class="card">
+          <h3>Application & API Security</h3>
+          <p>Implementing JWT authentication, role-based authorization, rate limiting, and secure API design.</p>
+        </div>
+        <div class="card">
+          <h3>Cloud & Linux Infrastructure</h3>
+          <p>Deploying and hardening applications on Linux VPS environments with Docker, Nginx, and Gunicorn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills (Clean 3x2 Executive Architecture Grid) -->
+  <section id="skills" class="section bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">TECHNICAL PROFICIENCY</span>
+        <h2 class="section-title">Technical Skills</h2>
+      </div>
+
+      <div class="skills-grid">
+        <!-- 01 -->
+        <div class="skill-card">
+          <div>
+            <div class="skill-card-header">
+              <div class="skill-index">01</div>
+              <div>
+                <h3>Programming Languages</h3>
+                <span>Core & Scripting</span>
+              </div>
+            </div>
+            <div class="skill-pills">
+              <span>Java</span>
+              <span>Python</span>
+              <span>JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 -->
+        <div class="skill-card">
+          <div>
+            <div class="skill-card-header">
+              <div class="skill-index">02</div>
+              <div>
+                <h3>Backend Frameworks</h3>
+                <span>Enterprise & REST APIs</span>
+              </div>
+            </div>
+            <div class="skill-pills">
+              <span>Spring Boot</span>
+              <span>Spring Security</span>
+              <span>Spring Data JPA</span>
+              <span>JDBC</span>
+              <span>REST APIs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03 -->
+        <div class="skill-card">
+          <div>
+            <div class="skill-card-header">
+              <div class="skill-index">03</div>
+              <div>
+                <h3>Databases & Caching</h3>
+                <span>Data Modeling & Speed</span>
+              </div>
+            </div>
+            <div class="skill-pills">
+              <span>MySQL</span>
+              <span>SQL</span>
+              <span>Redis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04 -->
+        <div class="skill-card">
+          <div>
+            <div class="skill-card-header">
+              <div class="skill-index">04</div>
+              <div>
+                <h3>Application Security</h3>
+                <span>Identity & Protection</span>
+              </div>
+            </div>
+            <div class="skill-pills">
+              <span>JWT Authentication</span>
+              <span>Authorization</span>
+              <span>API Security</span>
+              <span>Application Security</span>
+              <span>Rate Limiting</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 05 -->
+        <div class="skill-card">
+          <div>
+            <div class="skill-card-header">
+              <div class="skill-index">05</div>
+              <div>
+                <h3>Infrastructure & DevOps</h3>
+                <span>Production Hosting</span>
+              </div>
+            </div>
+            <div class="skill-pills">
+              <span>Linux</span>
+              <span>Docker</span>
+              <span>Nginx</span>
+              <span>VPS Deployment</span>
+              <span>Gunicorn</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 06 -->
+        <div class="skill-card">
+          <div>
+            <div class="skill-card-header">
+              <div class="skill-index">06</div>
+              <div>
+                <h3>Architecture & Tools</h3>
+                <span>System Design & Workflow</span>
+              </div>
+            </div>
+            <div class="skill-pills">
+              <span>Git & GitHub</span>
+              <span>Maven</span>
+              <span>OOP</span>
+              <span>Multithreading</span>
+              <span>Database Design</span>
+              <span>System Design</span>
+              <span>Caching</span>
+              <span>Load Balancing</span>
+              <span>Microservices</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects (Side-by-Side Row Cards with Highlighted Links) -->
+  <section id="projects" class="section bg-tint">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">PORTFOLIO</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">
+          A selection of production backend systems, infrastructure tooling, and live freelance client deployments built and maintained on Linux servers.
+        </p>
+      </div>
+
+      <div class="projects-row">
+        <!-- Project 1: Teal Theme -->
+        <article class="project-card theme-teal">
+          <div class="project-body">
+            <div class="project-badges">
+              <span class="p-badge p-badge-teal">Backend & Systems Engineering</span>
+            </div>
+            <p class="project-stack">Java • Spring Boot • MySQL • JSch</p>
+            <h3>VPS Management Platform</h3>
+            <p class="project-desc">
+              A web-based Linux VPS control panel engineered for secure remote server administration, live terminal execution, and real-time network monitoring.
+            </p>
+            <ul class="project-list">
+              <li>Implemented encrypted remote SSH server connectivity using JSch.</li>
+              <li>Built an interactive web terminal streaming live command output.</li>
+              <li>Added real-time server traffic monitoring and strict command validation for safer operations.</li>
+            </ul>
+          </div>
+
+          <div class="project-action-bar action-teal">
+            <div class="action-meta">
+              <span class="action-label">Open Source Repository</span>
+              <span class="action-url">github.com</span>
+            </div>
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-cta-teal"
+            >
+              VIEW SOURCE CODE ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2: Slate-Navy Freelance Theme -->
+        <article class="project-card theme-navy">
+          <div class="project-body">
+            <div class="project-badges">
+              <span class="p-badge p-badge-freelance">Freelance Client Work</span>
+              <span class="p-badge p-badge-prod">Production E-Commerce</span>
+            </div>
+            <p class="project-stack">Django • MySQL • Linux VPS • Nginx • Gunicorn</p>
+            <h3>Thara Trinkets — E-commerce Website</h3>
+            <p class="project-desc">
+              Freelance backend development and full Linux production deployment for a live commercial e-commerce storefront, collaborating to build, host, and maintain real-world business operations.
+            </p>
+            <ul class="project-list">
+              <li>Developed server-side e-commerce functionality and relational database integrations using Django and MySQL.</li>
+              <li>Handled end-to-end Linux VPS provisioning, domain setup, and production server configuration.</li>
+              <li>Configured Nginx reverse proxy and Gunicorn workers while troubleshooting live deployment and uptime issues.</li>
+            </ul>
+          </div>
+
+          <div class="project-action-bar action-navy">
+            <div class="action-meta">
+              <span class="action-label">● Live Production Deployment</span>
+              <span class="action-url">https://tharatrinket.com</span>
+            </div>
+            <a
+              href="https://tharatrinket.com"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-cta-navy"
+            >
+              VISIT LIVE SITE ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section bg-white">
+    <div class="container contact-wrapper">
+      <div class="contact-info">
+        <span class="section-tag">GET IN TOUCH</span>
+        <h2 class="section-title">Let’s Build Reliable Systems</h2>
+        <p>
+          Interested in collaborating on Java backend systems, API security, or Linux infrastructure projects? Reach out directly via email or GitHub.
+        </p>
+
+        <div class="contact-links">
+          <div class="contact-item">
+            <strong>Email:</strong>
+            <a href="mailto:subikshan505@gmail.com" id="emailText">subikshan505@gmail.com</a>
+            <button class="copy-btn" id="copyEmailBtn" title="Copy Email">Copy</button>
+          </div>
+          <div class="contact-item">
+            <strong>GitHub:</strong>
+            <a href="https://github.com" target="_blank" rel="noopener">github.com</a>
+          </div>
+          <div class="contact-item">
+            <strong>Freelance Live Work:</strong>
+            <a href="https://tharatrinket.com" target="_blank" rel="noopener">tharatrinket.com</a>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Your Email</label>
+          <input type="email" id="email" placeholder="Enter your email" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="Tell me about your project or opportunity..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-solid full-width">SEND MESSAGE</button>
+        <p class="form-feedback" id="formFeedback"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© <span id="year"></span> Subikshan. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://tharatrinket.com" target="_blank" rel="noopener">Thara Trinkets</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Footer Year
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 2. Mobile Navigation Toggle
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+        navLinks.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => navLinks.classList.remove("open"));
+        });
+      }
+
+      // 3. Navbar Shadow & Active Section Highlight
+      const navbar = document.getElementById("navbar");
+      const sections = document.querySelectorAll("section[id]");
+      const navItems = document.querySelectorAll(".nav-item");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 20) navbar.classList.add("scrolled");
+        else navbar.classList.remove("scrolled");
+
+        let currentSection = "";
+        sections.forEach((section) => {
+          if (window.scrollY >= section.offsetTop - 120) {
+            currentSection = section.getAttribute("id");
+          }
+        });
+
+        navItems.forEach((item) => {
+          item.classList.remove("active");
+          if (item.getAttribute("href") === `#${currentSection}`) {
+            item.classList.add("active");
+          }
+        });
+      });
+
+      // 4. Copy Email Button
+      const copyEmailBtn = document.getElementById("copyEmailBtn");
+      const emailText = document.getElementById("emailText");
+      if (copyEmailBtn && emailText) {
+        copyEmailBtn.addEventListener("click", () => {
+          navigator.clipboard.writeText(emailText.textContent.trim()).then(() => {
+            copyEmailBtn.textContent = "Copied!";
+            setTimeout(() => (copyEmailBtn.textContent = "Copy"), 2000);
+          });
+        });
+      }
+
+      // 5. Contact Form Mailto Handler
+      const contactForm = document.getElementById("contactForm");
+      const formFeedback = document.getElementById("formFeedback");
+      if (contactForm) {
+        contactForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const senderName = document.getElementById("name").value.trim();
+          const senderEmail = document.getElementById("email").value.trim();
+          const message = document.getElementById("message").value.trim();
+          const targetEmail = emailText ? emailText.textContent.trim() : "subikshan505@gmail.com";
+
+          const subject = encodeURIComponent(`Portfolio Inquiry from ${senderName}`);
+          const body = encodeURIComponent(
+            `Name: ${senderName}\nEmail: ${senderEmail}\n\nMessage:\n${message}`
+          );
+
+          formFeedback.textContent = "Opening your email client to send the message...";
+          window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+          contactForm.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+
